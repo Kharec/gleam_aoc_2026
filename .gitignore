@@ -1,0 +1,8 @@
+# Gleam build artifacts
+/build/
+*.beam
+*.ez
+erl_crash.dump
+
+# My own AoC inputs
+/src/day*/input.txt
