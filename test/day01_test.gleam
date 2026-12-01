@@ -25,7 +25,7 @@ const sample_data: String =
 
 const expected_part1: Int = 186_276
 
-const expected_part2: Int = 0
+const expected_part2: Int = 193_050
 
 pub fn day01_test() {
   let data = day01.custom_parse(sample_data)
