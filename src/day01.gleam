@@ -32,38 +32,34 @@ pub fn custom_parse(input: String) -> List(Int) {
 }
 
 pub fn part1(input: List(Int)) -> Int {
-  let frequencies =
-    list.fold(input, dict.new(), fn(frequencies, id) {
-      dict.upsert(frequencies, id, fn(count) {
-        case count {
-          Some(count) -> count + 1
-          None -> 1
-        }
-      })
-    })
-
-  frequencies
-  |> dict.to_list
-  |> list.sort(fn(a, b) { int.compare(b.1, a.1) })
-  |> list.take(3)
-  |> list.fold(1, fn(product, entry) { product * entry.0 })
+  input
+  |> sorted_frequencies
+  |> product_of_three
 }
 
 pub fn part2(input: List(Int)) -> Int {
-  let frequencies =
-    list.fold(input, dict.new(), fn(frequencies, id) {
-      dict.upsert(frequencies, id, fn(count) {
-        case count {
-          Some(count) -> count + 1
-          None -> 1
-        }
-      })
-    })
+  input
+  |> sorted_frequencies
+  |> list.reverse
+  |> product_of_three
+}
 
-  frequencies
+fn sorted_frequencies(input: List(Int)) -> List(#(Int, Int)) {
+  input
+  |> list.fold(dict.new(), fn(frequencies, id) {
+    dict.upsert(frequencies, id, fn(count) {
+      case count {
+        Some(count) -> count + 1
+        None -> 1
+      }
+    })
+  })
   |> dict.to_list
   |> list.sort(fn(a, b) { int.compare(b.1, a.1) })
-  |> list.reverse
+}
+
+fn product_of_three(frequencies: List(#(Int, Int))) -> Int {
+  frequencies
   |> list.take(3)
   |> list.fold(1, fn(product, entry) { product * entry.0 })
 }
