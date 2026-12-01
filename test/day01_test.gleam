@@ -28,8 +28,9 @@ const expected_part1: Int = 186_276
 const expected_part2: Int = 0
 
 pub fn day01_test() {
-  assert day01.part1(sample_data) == expected_part1
-  assert day01.part2(sample_data) == expected_part2
+  let data = day01.custom_parse(sample_data)
+  assert day01.part1(data) == expected_part1
+  assert day01.part2(data) == expected_part2
 }
 
 pub fn custom_parse_test() {
