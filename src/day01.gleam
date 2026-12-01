@@ -49,7 +49,21 @@ pub fn part1(input: List(Int)) -> Int {
   |> list.fold(1, fn(product, entry) { product * entry.0 })
 }
 
-pub fn part2(_input: List(Int)) -> Int {
-  // todo as "Implement day 1, part 2"
-  0
+pub fn part2(input: List(Int)) -> Int {
+  let frequencies =
+    list.fold(input, dict.new(), fn(frequencies, id) {
+      dict.upsert(frequencies, id, fn(count) {
+        case count {
+          Some(count) -> count + 1
+          None -> 1
+        }
+      })
+    })
+
+  frequencies
+  |> dict.to_list
+  |> list.sort(fn(a, b) { int.compare(b.1, a.1) })
+  |> list.reverse
+  |> list.take(3)
+  |> list.fold(1, fn(product, entry) { product * entry.0 })
 }
