@@ -1,7 +1,9 @@
 import aoc/input
+import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
+import gleam/option.{None, Some}
 import gleam/string
 import simplifile
 
@@ -49,6 +51,49 @@ pub fn part1(instructions: List(Int)) -> Int {
   total_distance
 }
 
-pub fn part2(_instructions: List(Int)) -> Int {
-  0
+pub fn part2(instructions: List(Int)) -> Int {
+  let counts =
+    list.fold(instructions, dict.new(), fn(counts, instruction) {
+      dict.upsert(counts, instruction, fn(count) {
+        case count {
+          Some(count) -> count + 1
+          None -> 1
+        }
+      })
+    })
+
+  maximize_distance(counts, 0, 0)
+}
+
+fn maximize_distance(
+  counts: dict.Dict(Int, Int),
+  current_color: Int,
+  total_distance: Int,
+) -> Int {
+  case dict.is_empty(counts) {
+    True -> total_distance
+    False -> {
+      let #(next_color, distance) =
+        dict.fold(counts, #(0, 0), fn(best, instruction, _count) {
+          let #(_, best_distance) = best
+          let distance = case instruction > current_color {
+            True -> instruction - current_color
+            False -> 6 - current_color + instruction
+          }
+
+          case distance > best_distance {
+            True -> #(instruction, distance)
+            False -> best
+          }
+        })
+
+      let assert Ok(count) = dict.get(counts, next_color)
+      let remaining_counts = case count {
+        1 -> dict.delete(counts, next_color)
+        _ -> dict.insert(counts, next_color, count - 1)
+      }
+
+      maximize_distance(remaining_counts, next_color, total_distance + distance)
+    }
+  }
 }
