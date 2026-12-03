@@ -72,6 +72,56 @@ const thirty_squares: String =
 #####
 #####"
 
+const one_rotated_square_1: String =
+  ".#...
+....#
+.....
+#....
+...#."
+
+const one_rotated_square_2: String =
+  "..#..
+.....
+#...#
+.....
+..#.."
+
+const one_rotated_square_3: String =
+  "....#..
+.......
+#......
+.......
+......#
+.......
+..#...."
+
+const six_squares_1: String =
+  "#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#"
+
+const six_squares_2: String =
+  "..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#.."
+
+const one_hundred_ninety_six_squares: String =
+  "#######
+#######
+#######
+#######
+#######
+#######
+#######"
+
 pub fn part1_test() {
   assert day03.part1(day03.custom_parse(one_square_1)) == 1
   assert day03.part1(day03.custom_parse(one_square_2)) == 1
@@ -85,6 +135,19 @@ pub fn part1_test() {
 
   assert day03.part1(day03.custom_parse(five_squares)) == 5
   assert day03.part1(day03.custom_parse(thirty_squares)) == 30
+}
+
+pub fn part2_test() {
+  assert day03.part2(day03.custom_parse(one_square_1)) == 1
+  assert day03.part2(day03.custom_parse(one_rotated_square_1)) == 1
+  assert day03.part2(day03.custom_parse(one_rotated_square_2)) == 1
+  assert day03.part2(day03.custom_parse(one_rotated_square_3)) == 1
+
+  assert day03.part2(day03.custom_parse(six_squares_1)) == 6
+  assert day03.part2(day03.custom_parse(six_squares_2)) == 6
+
+  assert day03.part2(day03.custom_parse(one_square_4)) == 5
+  assert day03.part2(day03.custom_parse(one_hundred_ninety_six_squares)) == 196
 }
 
 pub fn custom_parse_test() {
