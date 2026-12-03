@@ -45,8 +45,33 @@ pub fn part1(trees: set.Set(#(Int, Int))) -> Int {
   dict.fold(rows, 0, fn(total, y, xs) { count_row_squares(trees, y, xs, total) })
 }
 
-pub fn part2(_trees: set.Set(#(Int, Int))) -> Int {
-  0
+pub fn part2(trees: set.Set(#(Int, Int))) -> Int {
+  let matches =
+    set.fold(trees, 0, fn(total, a) {
+      set.fold(trees, total, fn(total, b) {
+        case is_square_side(trees, a, b) {
+          True -> total + 1
+          False -> total
+        }
+      })
+    })
+
+  matches / 4
+}
+
+fn is_square_side(
+  trees: set.Set(#(Int, Int)),
+  a: #(Int, Int),
+  b: #(Int, Int),
+) -> Bool {
+  let #(x1, y1) = a
+  let #(x2, y2) = b
+  let dx = x2 - x1
+  let dy = y2 - y1
+
+  a != b
+  && set.contains(trees, #(x1 - dy, y1 + dx))
+  && set.contains(trees, #(x2 - dy, y2 + dx))
 }
 
 fn group_by_row(trees: set.Set(#(Int, Int))) -> dict.Dict(Int, List(Int)) {
