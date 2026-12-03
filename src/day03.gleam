@@ -1,7 +1,9 @@
 import aoc/input
+import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
+import gleam/option.{None, Some}
 import gleam/set
 import gleam/string
 import simplifile
@@ -37,10 +39,44 @@ pub fn custom_parse(input: String) -> set.Set(#(Int, Int)) {
   })
 }
 
-pub fn part1(_trees: set.Set(#(Int, Int))) -> Int {
-  0
+pub fn part1(trees: set.Set(#(Int, Int))) -> Int {
+  let rows = group_by_row(trees)
+
+  dict.fold(rows, 0, fn(total, y, xs) { count_row_squares(trees, y, xs, total) })
 }
 
 pub fn part2(_trees: set.Set(#(Int, Int))) -> Int {
   0
+}
+
+fn group_by_row(trees: set.Set(#(Int, Int))) -> dict.Dict(Int, List(Int)) {
+  set.fold(trees, dict.new(), fn(rows, tree) {
+    let #(x, y) = tree
+    dict.upsert(rows, y, fn(xs) {
+      case xs {
+        Some(xs) -> [x, ..xs]
+        None -> [x]
+      }
+    })
+  })
+}
+
+fn count_row_squares(
+  trees: set.Set(#(Int, Int)),
+  y: Int,
+  xs: List(Int),
+  acc: Int,
+) -> Int {
+  case xs {
+    [] | [_] -> acc
+    [x1, ..rest] -> {
+      let matches =
+        list.count(rest, fn(x2) {
+          let side = int.absolute_value(x2 - x1)
+          set.contains(trees, #(x1, y + side))
+          && set.contains(trees, #(x2, y + side))
+        })
+      count_row_squares(trees, y, rest, acc + matches)
+    }
+  }
 }
