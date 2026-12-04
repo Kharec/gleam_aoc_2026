@@ -11,6 +11,7 @@ pub fn main() -> Nil {
     Ok(contents) -> {
       let data = custom_parse(contents)
       io.println("Part 1: " <> int.to_string(part1(data)))
+      io.println("Part 2: " <> int.to_string(part2(data)))
     }
     Error(error) ->
       io.println_error(
@@ -34,6 +35,12 @@ pub fn part1(barcodes: List(String)) -> Int {
   list.fold(barcodes, 0, fn(total, barcode) {
     total + minimum_instructions(barcode)
   })
+}
+
+pub fn part2(barcodes: List(String)) -> Int {
+  barcodes
+  |> string.concat
+  |> minimum_instructions
 }
 
 fn minimum_instructions(barcode: String) -> Int {
