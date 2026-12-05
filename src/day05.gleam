@@ -20,6 +20,7 @@ pub fn main() -> Nil {
     Ok(contents) -> {
       let data = custom_parse(contents)
       io.println("Part 1: " <> int.to_string(part1(data)))
+      io.println("Part 2: " <> int.to_string(part2(data)))
     }
     Error(error) ->
       io.println_error(
@@ -67,7 +68,50 @@ fn parse_button(button: String) -> Button {
 
 pub fn part1(buttons: List(Button)) -> Int {
   reachable_values(buttons, set.from_list([0]), 3)
-  |> set.fold(0, fn(total, value) { total + value })
+  |> sum
+}
+
+pub fn part2(buttons: List(Button)) -> Int {
+  let initial = set.from_list([0])
+  reachable_all_values(buttons, initial, initial)
+  |> sum
+}
+
+fn sum(values: set.Set(Int)) -> Int {
+  set.fold(values, 0, fn(total, value) { total + value })
+}
+
+fn reachable_all_values(
+  buttons: List(Button),
+  frontier: set.Set(Int),
+  visited: set.Set(Int),
+) -> set.Set(Int) {
+  case set.is_empty(frontier) {
+    True -> visited
+    False -> {
+      let next_frontier =
+        set.fold(frontier, set.new(), fn(next_frontier, value) {
+          list.fold(buttons, next_frontier, fn(next_frontier, button) {
+            let next_value = press(button, value)
+            let next_value = case next_value > 9999 {
+              True -> value
+              False -> next_value
+            }
+
+            case set.contains(visited, next_value) {
+              True -> next_frontier
+              False -> set.insert(next_frontier, next_value)
+            }
+          })
+        })
+
+      reachable_all_values(
+        buttons,
+        next_frontier,
+        set.union(visited, next_frontier),
+      )
+    }
+  }
 }
 
 fn reachable_values(
